@@ -55,7 +55,7 @@ internal static class DistributionChecks
             string Feed(string digest, int size) => JsonSerializer.Serialize(new[] { new {
                 tag_name = "v0.1.0-preview.23", draft = false, prerelease = true, body = "Example release notes",
                 assets = new[] { new { name = "DesktopDock-0.1.0-preview.23-Setup-x64.exe", state = "uploaded", size,
-                    digest = "sha256:" + digest, browser_download_url = "https://github.com/lpd2005/desktop-dock/releases/download/v0.1.0-preview.23/DesktopDock-0.1.0-preview.23-Setup-x64.exe" } }
+                    digest = "sha256:" + digest, browser_download_url = "https://github.com/gunaiat/desktop-dock/releases/download/v0.1.0-preview.23/DesktopDock-0.1.0-preview.23-Setup-x64.exe" } }
             } });
             bool downloading = false, blockDownload = false; string digest = hash; int size = payload.Length; bool rateLimited = false;
             using var client = new HttpClient(new Handler(async (request, token) =>

@@ -1,17 +1,18 @@
 # Desktop Dock 使用说明
 
 适用：Windows 11 22H2 或更新版本，x64，主显示器。
-当前为测试版。完整多屏、ARM64 和所有第三方任务栏工具组合尚未验证。
+适用于 Desktop Dock 0.1.0 正式版。完整多屏、ARM64 和更多第三方任务栏工具组合仍待验证。
 
 ## 下载与安装
 
 只从官方发布页下载：
-https://github.com/lpd2005/desktop-dock/releases
+https://github.com/gunaiat/desktop-dock/releases
 
 推荐下载 DesktopDock-版本号-Setup-x64.exe，双击后按提示安装。
 默认安装到当前用户的应用目录，无需管理员权限，自带 .NET 运行环境。
 开始菜单中提供程序、设置和本说明；Windows“已安装的应用”中可以卸载。
 安装包暂未使用代码签名证书，Windows 可能显示发布者未知。请核对发布来源。
+如果旧预览版因为仓库迁移无法发现更新，请从上面的新地址下载安装包并覆盖安装。现有配置会保留。
 
 不想安装时，可下载 win-x64.zip 便携包。必须完整解压后启动 DesktopDock.exe，
 不要在压缩软件内部直接运行，也不要只复制 EXE。便携目录移动后需重新设置自启。
@@ -150,7 +151,7 @@ settings.json.bak；主配置损坏或缺失时临时载入有效备份，并在
 更新不覆盖配置。不会上传应用列表、窗口标题、截图或个人桌面文件。
 更新检查仅请求公开 GitHub 版本信息；天气仅发送填写的城市及查询坐标。
 
-反馈问题：https://github.com/lpd2005/desktop-dock/issues
+反馈问题：https://github.com/gunaiat/desktop-dock/issues
 请提供程序版本、Windows 版本、显示缩放和复现步骤，提交前清除截图中的个人信息。
 
 第三方组件许可证及 TranslucentTB 对应源码随运行包提供。

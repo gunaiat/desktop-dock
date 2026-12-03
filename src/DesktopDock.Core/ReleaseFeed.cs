@@ -9,7 +9,7 @@ public sealed record UpdateRelease(ReleaseVersion Version, string Url, string Sh
 
 public static class ReleaseFeed
 {
-    public const string Repository = "lpd2005/desktop-dock";
+    public const string Repository = "gunaiat/desktop-dock";
     public const string Page = "https://github.com/" + Repository + "/releases";
     public const string Api = "https://api.github.com/repos/" + Repository + "/releases?per_page=100";
     public const long MaximumBytes = 512L * 1024 * 1024;

@@ -23,7 +23,7 @@ try {
     git config --local user.name lpd2005
     git config --local user.email 216267583+lpd2005@users.noreply.github.com
     git config --local core.autocrlf false
-    git remote add origin https://github.com/lpd2005/desktop-dock.git
+    git remote add origin https://github.com/gunaiat/desktop-dock.git
     git add -- .gitignore Directory.Build.props docs/USER_GUIDE.md docs/releases/1.2.3-preview.1.md scripts/Publish-Release.ps1
     git -c commit.gpgsign=false commit --quiet -m 'Create synthetic release check fixture'
     if ($LASTEXITCODE -ne 0) { throw 'Could not create release check fixture.' }
@@ -37,9 +37,9 @@ try {
     $taskAssets = @(foreach ($taskName in ($taskNames + @('SHA256SUMS.txt', 'UserGuide.txt'))) {
         @{ name = $taskName; size = (Get-Item -LiteralPath (Join-Path artifacts $taskName)).Length; state = 'uploaded'
            digest = 'sha256:' + (Get-FileHash -LiteralPath (Join-Path artifacts $taskName) -Algorithm SHA256).Hash.ToLowerInvariant()
-           browser_download_url = "https://github.com/lpd2005/desktop-dock/releases/download/$taskTag/$taskName" }
+           browser_download_url = "https://github.com/gunaiat/desktop-dock/releases/download/$taskTag/$taskName" }
     })
-    $taskBase = @{ release = @{ tag_name = $taskTag; draft = $false; prerelease = $true; target_commitish = $taskHead; assets = $taskAssets; html_url = "https://github.com/lpd2005/desktop-dock/releases/tag/$taskTag" }
+    $taskBase = @{ release = @{ tag_name = $taskTag; draft = $false; prerelease = $true; target_commitish = $taskHead; assets = $taskAssets; html_url = "https://github.com/gunaiat/desktop-dock/releases/tag/$taskTag" }
         tagCommit = $taskHead; manifest = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $taskFixture 'artifacts/SHA256SUMS.txt'))); error = $false; race = $false; reads = 0; cacheStale = $false; cachedRelease = $null; temporaryDraft = $false }
     $taskStatePath = Join-Path $taskFixture '.tools/state.json'
     $taskCallsPath = Join-Path $taskFixture '.tools/calls.jsonl'
@@ -71,8 +71,8 @@ if ($args[0] -eq 'api') {
             [IO.File]::WriteAllBytes((Join-Path $taskDirectory 'SHA256SUMS.txt'), [Convert]::FromBase64String($taskState.manifest))
         }
         create {
-            $taskState.release = @{ tag_name = 'v1.2.3-preview.1'; draft = $true; target_commitish = (git -C $taskRoot rev-parse HEAD).Trim(); assets = @(); html_url = 'https://github.com/lpd2005/desktop-dock/releases/tag/v1.2.3-preview.1' }
-            if ($taskState.temporaryDraft) { $taskState.release.html_url = 'https://github.com/lpd2005/desktop-dock/releases/tag/untagged-example' }
+            $taskState.release = @{ tag_name = 'v1.2.3-preview.1'; draft = $true; target_commitish = (git -C $taskRoot rev-parse HEAD).Trim(); assets = @(); html_url = 'https://github.com/gunaiat/desktop-dock/releases/tag/v1.2.3-preview.1' }
+            if ($taskState.temporaryDraft) { $taskState.release.html_url = 'https://github.com/gunaiat/desktop-dock/releases/tag/untagged-example' }
             Save-State
         }
         upload {
@@ -82,7 +82,7 @@ if ($args[0] -eq 'api') {
         }
         edit {
             $taskState.release.draft = $false; $taskState.tagCommit = $taskState.release.target_commitish
-            $taskState.release.html_url = 'https://github.com/lpd2005/desktop-dock/releases/tag/v1.2.3-preview.1'
+            $taskState.release.html_url = 'https://github.com/gunaiat/desktop-dock/releases/tag/v1.2.3-preview.1'
             foreach ($taskAsset in $taskState.release.assets) { $taskAsset.browser_download_url = $taskAsset.browser_download_url.Replace('/untagged-example/', '/v1.2.3-preview.1/') }
             Save-State
         }
@@ -142,7 +142,7 @@ if ($args[0] -eq 'api') {
     Test-Publishing 'created draft bypasses cached release list' { param($s) $s.release = $null; $s.tagCommit = $null; $s.cacheStale = $true } -Arguments @('-Publish') -Mutations @('create','upload','edit')
     Test-Publishing 'uploaded assets bypass cached draft metadata' { param($s) $s.release.draft = $true; $s.release.assets = @(); $s.cacheStale = $true } -Arguments @('-Publish') -Mutations @('upload','edit')
     Test-Publishing 'new draft accepts its temporary asset URLs before publication' { param($s) $s.release = $null; $s.tagCommit = $null; $s.temporaryDraft = $true } -Arguments @('-Publish') -Mutations @('create','upload','edit')
-    Test-Publishing 'existing draft accepts only its own temporary asset URLs' { param($s) $s.release.draft = $true; $s.release.html_url = 'https://github.com/lpd2005/desktop-dock/releases/tag/untagged-example'; $s.temporaryDraft = $true } -Arguments @('-Publish') -Mutations @('upload','edit')
+    Test-Publishing 'existing draft accepts only its own temporary asset URLs' { param($s) $s.release.draft = $true; $s.release.html_url = 'https://github.com/gunaiat/desktop-dock/releases/tag/untagged-example'; $s.temporaryDraft = $true } -Arguments @('-Publish') -Mutations @('upload','edit')
     Test-Publishing 'published release cannot retain temporary asset URLs' { param($s) foreach ($a in $s.release.assets) { $a.browser_download_url = $a.browser_download_url.Replace('/v1.2.3-preview.1/', '/untagged-example/') } } -Arguments @('-VerifyPublished') -Success $false
     Write-Host "$taskCount release publishing checks passed. No network access or real publication."
     # GitHub's PowerShell runner propagates the last native exit code, including expected failures above.

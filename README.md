@@ -15,13 +15,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lpd2005/desktop-dock/releases">下载软件</a>
+  <a href="https://github.com/gunaiat/desktop-dock/releases">下载软件</a>
   &nbsp;·&nbsp;
   <a href="docs/USER_GUIDE.md">使用说明</a>
   &nbsp;·&nbsp;
   <a href="CHANGELOG.md">更新记录</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/lpd2005/desktop-dock/issues">反馈问题</a>
+  <a href="https://github.com/gunaiat/desktop-dock/issues">反馈问题</a>
 </p>
 
 ---
@@ -44,10 +44,12 @@
 
 | 下载方式 | 适合的使用方式 | 下载 |
 | :--- | :--- | :--- |
-| Windows 安装包（推荐） | 按向导安装，提供开始菜单入口与卸载，仅为当前用户安装 | [Setup-x64.exe](https://github.com/lpd2005/desktop-dock/releases/download/v0.1.0/DesktopDock-0.1.0-Setup-x64.exe) |
-| 便携版 | 完整解压后运行 `DesktopDock.exe` | [win-x64.zip](https://github.com/lpd2005/desktop-dock/releases/download/v0.1.0/DesktopDock-0.1.0-win-x64.zip) |
+| Windows 安装包（推荐） | 按向导安装，提供开始菜单入口与卸载，仅为当前用户安装 | [Setup-x64.exe](https://github.com/gunaiat/desktop-dock/releases/download/v0.1.0/DesktopDock-0.1.0-Setup-x64.exe) |
+| 便携版 | 完整解压后运行 `DesktopDock.exe` | [win-x64.zip](https://github.com/gunaiat/desktop-dock/releases/download/v0.1.0/DesktopDock-0.1.0-win-x64.zip) |
 
 安装后，在 **设置 → 启动与更新** 中开启登录后自启、检查和下载安装更新；自启默认关闭，升级保留已有配置。具体操作见 [使用说明](docs/USER_GUIDE.md)。
+
+若旧预览版因仓库迁移无法发现更新，请用上面的正式版安装包覆盖安装。
 
 **注意** 该软件占用后台内存约为 **70M**
 
@@ -185,7 +187,7 @@ powershell -ExecutionPolicy Bypass -File scripts/Package.ps1
 
 ## 版本与隐私
 
-正式版和预览版均通过 [Releases](https://github.com/lpd2005/desktop-dock/releases) 分发。软件内更新以已公开且通过校验的安装包为准。
+正式版和预览版均通过 [Releases](https://github.com/gunaiat/desktop-dock/releases) 分发。软件内更新以已公开且通过校验的安装包为准。
 
 配置、图标缓存和诊断信息仅保存在本机用户数据目录，不上传。仓库和发布包不得包含个人应用列表、窗口标题、真实用户路径、日志或凭据。
 
